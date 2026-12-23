@@ -1,0 +1,42 @@
+{
+  "tool_name": "OpenShorts",
+  "repo": "mutonby/openshorts",
+  "commit": "45f3010f5e9813b3157f87c3af59e57af3140180",
+  "version": "45f3010",
+  "date": "2026-12-17",
+  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "result": "Yes",
+  "failure_cause": null,
+  "quality_1_5": 3,
+  "quality_notes": "Good framing: it follows the person speaking and switches when the speaker changes. Large word-by-word subtitles, readable and synced. Flaw: the clip starts and ends mid-sentence (clips are contiguous windows), so it would not be published as is.",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "seconds": 49.97,
+    "has_subtitles": true
+  },
+  "install_minutes": 1.5,
+  "run_minutes": 22,
+  "cost_usd": 0.01,
+  "cost_by_provider": {
+    "gemini": 0.01
+  },
+  "cost_detail": "3 Gemini calls for the moment picker cost $0.00515 according to the tool's own log; OSH usage showed $0.01 (rounded) for the day.",
+  "paid_apis_used": [
+    "Gemini (gemini-3.1-flash-lite, picks the moments)"
+  ],
+  "covered_by_osh": true,
+  "accounts_needed": [],
+  "extra_requirements": [
+    "ffmpeg",
+    "Python 3.11 (the system Python 3.15 does not work)",
+    "Version overrides for mediapipe, numpy and opencv (the pinned versions are broken)",
+    "CPU only: slow transcription and reframing"
+  ],
+  "agent_usability": "Autonomous",
+  "agent_interface": "CLI (python main.py -i <video> -o <folder>; documented only in --help and CLAUDE.md)",
+  "human_interventions": [],
+  "security_review": "Searched all Python and shell code for obfuscation, base64, exec/eval, pickle, curl|sh, ~/.ssh and the Keychain. Only benign findings: a b64decode of a video frame in scene_detection.py and a NodeSource curl|bash in the Dockerfile (not used). No setup.py or postinstall. The repo has about 42,000 lines of Python and was not read in full. It ships a bin/ffmpeg that was not used.",
+  "license": "MIT",
+  "summary": "OpenShorts turns a long video into several 9:16 clips with word-by-word subtitles, using Gemini to pick the moments and face tracking to reframe. From the 9:40 interview it chose 6 clips; the 50 s one we kept is well framed but starts and ends mid-sentence. On CPU it took about 22 minutes to the first clip and cost about $0.01 of Gemini. Its pinned mediapipe, numpy and opencv versions are broken and must be overridden; for an agent the way in is main.py on the command line, which is barely documented."
+}

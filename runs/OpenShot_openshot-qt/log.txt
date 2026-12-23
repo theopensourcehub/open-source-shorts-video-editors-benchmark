@@ -1,0 +1,3 @@
+# Summary log (2026-12-17)
+Headless session: session start; project profile set; file import; clip add --start 145 --end 184.5; clip set scale=0 location_x=0.29; edit apply (20 text.add from captions-batch.json); project save; export start --wait.
+Export (preset builtin:youtube_shorts, profile 1080x1920@30): frames_written 1185/1185, 266 s under Rosetta (x86_64 release).

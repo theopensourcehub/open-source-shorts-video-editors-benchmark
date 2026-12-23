@@ -1,0 +1,32 @@
+{
+  "tool_name": "Edituno",
+  "repo": "Donacgreece/Edituno",
+  "commit": "127f8296a5b547021c3d315135649ce16115edfd",
+  "version": "v0.9.7 (127f829)",
+  "date": "2026-12-17",
+  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "result": "GUI only",
+  "failure_cause": "GUI only",
+  "quality_1_5": null,
+  "quality_notes": "The edit was not attempted: the only way to use it is the web interface.",
+  "output": null,
+  "install_minutes": 1,
+  "run_minutes": 0,
+  "cost_usd": 0,
+  "cost_by_provider": {},
+  "paid_apis_used": [],
+  "covered_by_osh": true,
+  "accounts_needed": [],
+  "extra_requirements": [
+    "node/npm",
+    "python3 (to serve dist/)",
+    "A modern browser with WebCodecs (editing happens in the browser)",
+    "Emscripten only to rebuild the libav audio engine (not done)"
+  ],
+  "agent_usability": "Not suitable",
+  "agent_interface": "GUI only (browser PWA; no CLI, API, URL parameters or headless mode)",
+  "human_interventions": [],
+  "security_review": "Reviewed before installing: package.json (no install scripts; 8 well-known dependencies: pixi, konva, mediabunny, mp4box and others), src/app.ts (4,775 lines), index.template.html, tools/build.mjs (new Function only checks the compiled JS syntax), build-libav-audio.sh, the GitHub Pages workflow (downloads pixi with a verified SHA-256) and public/sw.js. The only network requests go to the GitHub API and raw.githubusercontent.com for Microsoft Fluent emoji, plus a PayPal donation link. No base64, obfuscation, key reads or traffic to unrelated servers. Installed with npm --ignore-scripts. Non-technical finding: PolyForm Noncommercial license (not open source by the OSI definition) and a committed dist/ with minified third-party bundles.",
+  "license": "PolyForm-Noncommercial-1.0.0 (not an open source license)",
+  "summary": "Edituno is a browser video editor (PWA) that edits locally, with no accounts or uploads; it is about 4,800 lines of TypeScript in one file and builds with npm in about 20 s. It has no CLI, API or headless mode, so an agent cannot produce the short without driving the interface, and it was not attempted. Its license is PolyForm Noncommercial, which is not open source, and the project has had no activity since September 2026."
+}

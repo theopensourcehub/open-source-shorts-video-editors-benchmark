@@ -1,0 +1,32 @@
+{
+  "tool_name": "open-cut-editor",
+  "repo": "Dogiakno/open-cut-editor",
+  "commit": "0e9e78da1b47943fcb0816c9f3509c486cb5a537",
+  "version": "0e9e78d",
+  "date": "2026-12-17",
+  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "result": "GUI only",
+  "failure_cause": "GUI only",
+  "quality_1_5": null,
+  "quality_notes": "The edit was not attempted: it is a desktop editor with no CLI or API. The app could not be built either (no Rust on the test machine).",
+  "output": null,
+  "install_minutes": 1,
+  "run_minutes": 0,
+  "cost_usd": 0,
+  "cost_by_provider": {},
+  "paid_apis_used": [],
+  "covered_by_osh": true,
+  "accounts_needed": [],
+  "extra_requirements": [
+    "Rust/cargo (not installed; the test rules forbid installing it outside the repo folder)",
+    "node/npm",
+    "Static FFmpeg downloaded by scripts/fetch-ffmpeg.mjs from eugeneware/ffmpeg-static (no checksum)",
+    "macOS 12+ / WebKit"
+  ],
+  "agent_usability": "Not suitable",
+  "agent_interface": "GUI only (Tauri desktop app; main.rs reads no arguments)",
+  "human_interventions": [],
+  "security_review": "Reviewed before installing: package.json and package-lock (only fsevents has an install script; all from registry.npmjs.org), scripts/fetch-ffmpeg.mjs and generate-sfx.mjs, release.yml, tauri.conf.json, capabilities, Cargo.toml, media_server.rs and the lib.rs commands, and the whole frontend. No obfuscation, no reads of keys, Keychain or ~/.ssh; no HTTP client in Rust; the only frontend URL is a link to GitHub. The media server listens on 127.0.0.1 with a random token. Minor risks: CSP disabled (null), asset protocol scope '**', the shell permission allows any argument to ffmpeg/ffprobe, and fetch-ffmpeg downloads third-party binaries without a hash check. No release binary was run (0 stars). Installed with npm ci --ignore-scripts.",
+  "license": "MIT",
+  "summary": "Open Cut is a Tauri desktop editor (React + Rust + FFmpeg) for vertical videos, with silence removal, SRT subtitles and 9:16 export, but it is used only through its interface: there is no CLI or API, so an agent cannot produce the short. On the test date it had 0 stars, one commit and was three days old; its code showed nothing suspicious, but building the app needs Rust, which was not available."
+}

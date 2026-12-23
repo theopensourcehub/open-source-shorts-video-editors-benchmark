@@ -1,0 +1,1 @@
+npm ci --ignore-scripts: 32 packages 9s; npm run build OK; vite preview GET / 200; cargo/rustc not found

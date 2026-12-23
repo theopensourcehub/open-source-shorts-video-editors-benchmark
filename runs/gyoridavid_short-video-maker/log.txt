@@ -1,0 +1,10 @@
+# Trimmed log (2026-12-17). Account lines and local paths removed.
+== install ==
+pnpm install: 716 packages, done in 24.4s (pnpm v10.25.0; dependency build scripts ignored: @ffmpeg-installer/darwin-arm64, esbuild, onnxruntime-node, protobufjs, sharp)
+pnpm build: 35 s, OK
+
+== run (osh run -- node dist/index.js, PEXELS_API_KEY empty) ==
+{"level":"error","time":"2026-12-17T19:56:36.026Z","err":{"type":"Error","message":"PEXELS_API_KEY environment variable is missing. Get your free API key: https://www.pexels.com/api/key/ - see how to run the project: https://github.com/gyoridavid/short-video-maker","stack":"Error: PEXELS_API_KEY environment variable is missing. ...\n    at Config.ensureConfig (dist/config.js:91:19)\n    at main (dist/index.js:22:16)"},"msg":"Error in config"}
+
+[osh] Run summary
+  Calls through OSH: 0 · charged $0.00

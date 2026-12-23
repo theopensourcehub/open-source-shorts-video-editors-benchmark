@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mlt LC_NUMERIC="C" version="7.43.0" title="short" profile="vertical_hd_30">
+  <profile description="Vertical HD 30 fps" width="1080" height="1920" progressive="1" sample_aspect_num="1" sample_aspect_den="1" display_aspect_num="9" display_aspect_den="16" frame_rate_num="30" frame_rate_den="1" colorspace="709"/>
+  <producer id="src" in="0" out="17399">
+    <property name="length">17400</property>
+    <property name="eof">pause</property>
+    <property name="resource">../../input/source.mp4</property>
+    <property name="mlt_service">avformat</property>
+    <property name="seekable">1</property>
+    <filter id="crop" mlt_service="crop">
+      <property name="left">110</property><property name="right">1203</property><property name="top">0</property><property name="bottom">0</property>
+    </filter>
+    <filter id="rs" mlt_service="resize">
+      <property name="width">1080</property><property name="height">1920</property>
+    </filter>
+    <filter id="subs" mlt_service="subtitle">
+      <property name="resource">full.srt</property>
+      <property name="geometry">5%/66%:90%x18%:100</property>
+      <property name="family">Helvetica</property>
+      <property name="size">64</property>
+      <property name="weight">700</property>
+      <property name="fgcolour">#ffffffff</property>
+      <property name="olcolour">#ff000000</property>
+      <property name="outline">4</property>
+      <property name="halign">center</property>
+      <property name="valign">middle</property>
+    </filter>
+  </producer>
+  <playlist id="main"><entry producer="src" in="4350" out="5534"/></playlist>
+</mlt>

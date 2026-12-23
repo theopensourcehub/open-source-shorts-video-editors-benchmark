@@ -1,0 +1,5 @@
+input/*.mp4
+*.mp4
+*.mov
+.DS_Store
+frames/

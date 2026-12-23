@@ -1,0 +1,38 @@
+{
+  "tool_name": "OpenShot",
+  "repo": "OpenShot/openshot-qt",
+  "commit": "9c047ff78b0f269928a23d492f7808d7b92aaa2c",
+  "version": "v4.3.0",
+  "date": "2026-12-17",
+  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "result": "Partly",
+  "failure_cause": null,
+  "partial_reason": "The CLI has no transcription command. The subtitle text and timings came from the whisper-cli bundled with Shotcut; OpenShot placed, styled and burned them in.",
+  "quality_1_5": 4,
+  "quality_notes": "Zoomed crop with a fixed offset onto the interviewee: face well framed, no tracking, and the interviewer's foot enters at the edge near the end. 39.5 s cut (2:25 to 3:04.5) that starts and ends on a sentence. Subtitles as white text clips with an outline, two lines, readable and synced.",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "seconds": 39.5,
+    "has_subtitles": true
+  },
+  "install_minutes": 3,
+  "run_minutes": 13,
+  "cost_usd": 0,
+  "cost_by_provider": {},
+  "paid_apis_used": [],
+  "covered_by_osh": true,
+  "accounts_needed": [],
+  "extra_requirements": [
+    "Official macOS release, x86_64 only (dmg, 315 MB, SHA-256 checked), run under Rosetta on Apple Silicon, copied into the work folder without installing",
+    "An external transcription for the subtitles (the CLI has none)",
+    "Building from source (libopenshot + Qt) was not attempted"
+  ],
+  "agent_usability": "Autonomous",
+  "agent_interface": "CLI built for agents (openshot-qt --cli: headless sessions, JSON output)",
+  "human_interventions": [],
+  "security_review": "Reviewed src/cli.py and src/classes/agent (no relevant exec, eval, os.system or base64) and the repo layout; osh scan found no paid providers. Official release with a matching SHA-256. No findings.",
+  "license": "GPL-3.0-or-later (GitHub shows NOASSERTION; COPYING is the GPL v3 text and the README says version 3 or any later version)",
+  "review_note": "Changed from Yes to Partly on review (2026-12-17): its CLI does not transcribe.",
+  "summary": "Since v4.3 OpenShot ships a CLI made for agents (openshot-qt --cli) with headless sessions, JSON output and commands to import, trim, frame, add text and export, including a YouTube Shorts preset. It produced a 39.5 s 9:16 short with subtitles at $0, but it cannot transcribe, so the subtitle text has to come from elsewhere. On Apple Silicon there is only an x86_64 release, so it runs under Rosetta and the 40-second export took 4.5 minutes."
+}

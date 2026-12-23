@@ -1,0 +1,40 @@
+{
+  "tool_name": "short-video-maker",
+  "repo": "gyoridavid/short-video-maker",
+  "commit": "42b6ab0231f2af93b0631da20dbcbac5f46bfd2b",
+  "version": "42b6ab0",
+  "date": "2026-12-17",
+  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "result": "Does another task",
+  "failure_cause": "provider not covered (Pexels API key required; new keys paused)",
+  "quality_1_5": null,
+  "quality_notes": "Not applicable: no output.",
+  "output": null,
+  "install_minutes": 1,
+  "run_minutes": 0,
+  "cost_usd": 0,
+  "cost_by_provider": {},
+  "paid_apis_used": [],
+  "covered_by_osh": false,
+  "accounts_needed": [
+    "Pexels (free API key; new key issuance paused on 2026-12-17)"
+  ],
+  "extra_requirements": [
+    "Node 22",
+    "pnpm",
+    "ffmpeg (from @ffmpeg-installer)",
+    "Remotion's Chromium",
+    "whisper.cpp (built or downloaded)",
+    "Kokoro TTS model"
+  ],
+  "agent_usability": "Not suitable",
+  "agent_usability_note": "It has a REST API and an MCP server, but it cannot start without a Pexels key, which nobody could get on the test date, and it only takes text as input.",
+  "agent_interface": "REST API + MCP server (text input only)",
+  "human_interventions": [
+    "Pexels API key: impossible to get on the test date"
+  ],
+  "security_review": "No install scripts in package.json; install.ts only downloads Kokoro, the Remotion browser and whisper.cpp; no obfuscated code or key reads; it only contacts api.pexels.com. Nothing suspicious.",
+  "license": "MIT",
+  "after_test": "On 2026-12-18 the GitHub repository was archived (read only).",
+  "summary": "It creates shorts from text (Kokoro voice, whisper.cpp subtitles, Pexels stock footage, Remotion render) through REST and MCP; it does not accept your own video, so it cannot edit a short from a given video. Without a Pexels key it does not start, and Pexels paused new key issuance on 2026-12-17."
+}

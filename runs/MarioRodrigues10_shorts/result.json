@@ -1,0 +1,40 @@
+{
+  "tool_name": "Shorts (MarioRodrigues10)",
+  "repo": "MarioRodrigues10/shorts",
+  "commit": "4c582cab0d9791c9c0d608c3012e870df5c55b25",
+  "version": "4c582ca",
+  "date": "2026-12-17",
+  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "result": "Yes",
+  "failure_cause": null,
+  "quality_1_5": 2,
+  "quality_notes": "Readable, synced subtitles. The first shot is well framed, but with a fixed crop the guest is cut at the edge after the camera changes shot. It starts mid-idea and ends on a full sentence. The agent chose the segment and the crop; the repo's auto-reframe environment (.venv-vision) could not be installed. Lowered from 3 to 2 on 2026-12-23 before publication: several visible flaws (rubric: 2).",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "seconds": 36.8,
+    "has_subtitles": true
+  },
+  "install_minutes": 29,
+  "run_minutes": 6,
+  "cost_usd": 0,
+  "cost_by_provider": {},
+  "paid_apis_used": [],
+  "covered_by_osh": true,
+  "accounts_needed": [],
+  "extra_requirements": [
+    "ffmpeg",
+    "Python 3.10 to 3.12",
+    "uv (setup.sh prefers it)",
+    "bun or Node 20+",
+    "Playwright + Firefox (not in requirements.txt)",
+    "About 1.6 GB of environments and models"
+  ],
+  "agent_usability": "Needs help",
+  "agent_usability_note": "No human step was needed, but there is no documented command for the task: the agent had to read the repo's Claude Code skill (283 lines), write its own script against the local API, choose the segment and the crop, and work around four install problems.",
+  "agent_interface": "Local HTTP API + the repo's Claude Code skill (export through headless Firefox); the CLI only converts to vertical",
+  "human_interventions": [],
+  "security_review": "Reviewed setup.sh, the shorts CLI, server.py and the skill scripts; no obfuscated code, no key reads. Downloads: mediapipe model files, open source fonts, PyPI and npm packages; no release binaries. setup.sh writes outside the repo folder (~/.local/bin, ~/Applications), so it was not run: its steps were repeated by hand inside the folder. Nothing suspicious.",
+  "license": "MIT",
+  "summary": "A local short-video editor with automatic subtitles, edit by transcript and 1080x1920 export; everything runs on your machine with no paid APIs ($0). Its CLI only converts to vertical without subtitles: the task needs its local API and its Claude Code skill with Playwright, and the agent decides the segment and the crop. It produced a 37 s 9:16 short with subtitles, usable (3/5), after four install frictions: uv, bun, the default transcriber (Phonon-2 fails with recent mlx) and the vision environment that never installed."
+}

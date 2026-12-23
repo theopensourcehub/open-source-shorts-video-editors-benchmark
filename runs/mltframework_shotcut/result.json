@@ -1,0 +1,36 @@
+{
+  "tool_name": "Shotcut",
+  "repo": "mltframework/shotcut",
+  "commit": "e47e1f57665ddcec0f2d1aad44fffe19b1317b9f",
+  "version": "v26.11.15",
+  "date": "2026-12-17",
+  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "result": "Yes",
+  "failure_cause": null,
+  "quality_1_5": 4,
+  "quality_notes": "Fixed vertical crop (607x1080) on the interviewee, no face tracking: when she moves she is slightly off-centre but never lost. The 39.5 s cut starts and ends on a full sentence. Subtitles from the bundled whisper-cli, burned in with MLT's subtitle filter and synced; white text with an outline, a little small and low on the frame. Minor touch-up needed.",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "seconds": 39.5,
+    "has_subtitles": true
+  },
+  "install_minutes": 4,
+  "run_minutes": 6,
+  "cost_usd": 0,
+  "cost_by_provider": {},
+  "paid_apis_used": [],
+  "covered_by_osh": true,
+  "accounts_needed": [],
+  "extra_requirements": [
+    "Official macOS release (dmg, 211 MB, SHA-256 matched sha256sums.txt), copied into the work folder without installing",
+    "Whisper model ggml-base.en.bin from Hugging Face (148 MB; the same file Shotcut links in src/qml/extensions/whispermodel.qml; SHA-256 checked)",
+    "Building from source (Qt6 + MLT + ffmpeg) was not attempted: too heavy for the 45-minute limit"
+  ],
+  "agent_usability": "Autonomous",
+  "agent_interface": "CLI (bundled melt + whisper-cli; you write an MLT XML project)",
+  "human_interventions": [],
+  "security_review": "Reviewed the tree (CMake, build scripts, no postinstall); searched for base64, eval and curl|sh with no findings; the only model download source is huggingface.co (whispermodel.qml, with SHA-256). osh scan found no paid providers. Official GitHub release binary with a SHA-256 matching sha256sums.txt. No installer was run.",
+  "license": "GPL-3.0",
+  "summary": "Shotcut is a Qt/C++ desktop editor whose macOS release bundles melt (the MLT engine), whisper-cli and ffmpeg, so an agent can edit from the command line by writing an MLT XML project. It produced a 39.5 s 9:16 short with synced subtitles at $0 with no paid APIs; the crop is fixed and does not follow the face. There is no high-level command, and Shotcut's MCP scripting API is experimental and needs the GUI open."
+}

@@ -1,0 +1,37 @@
+# Trimmed log (2026-12-17). Account lines and local paths removed.
+== install (uv pip install -r requirements.txt --override override.txt, Python 3.11) ==
+ + ultralytics-thop==2.2.6
+ + urllib3==2.8.1
+ + uvicorn==0.46.0
+ + websockets==16.1.1
+ + yt-dlp==2026.12.12
+uv pip install ... --override   44.0s total
+
+== run (osh run -- .venv/bin/python main.py -i source.mp4 -o _out) ==
+🎙️  Transcribing video...
+🎙️ Transcribing… 25% (115s)
+🎙️ Transcribing… 50% (252s)
+🎙️ Transcribing… 75% (379s)
+🎙️ Transcribing… 100% (473s)
+   Detected language 'en', 138 segments
+🤖  Analyzing with Gemini (2-pass: score → detail)...
+🎬 Processing Clip 3: 330.64s - 375.18s
+🎬 Processing Clip 1: 200.43s - 226.27s
+🎬 Processing Clip 2: 280.48s - 330.64s
+🎬 Processing Clip 6: 75.69s - 130.51s
+🎬 Processing Clip 4: 417.76s - 465.34s
+🎬 Processing Clip 5: 465.34s - 515.22s
+   🎬 Scene engine: TransNetV2 — 3 scenes
+   ⏱️ Reframe v2 total: 326.9s
+   💬 Captions burned: subtitled_..._source_clip_1.mp4
+   ✅ Clip 1 ready: _out/source_clip_1.mp4
+   🎬 Scene engine: TransNetV2 — 8 scenes
+   🎬 Scene engine: TransNetV2 — 1 scenes
+   ⏱️ Reframe v2 total: 346.0s
+   💬 Captions burned: subtitled_..._source_clip_5.mp4
+   ✅ Clip 5 ready: _out/source_clip_5.mp4      <- kept as output (49.97 s)
+   ⏱️ Reframe v2 total: 426.0s
+   ⏱️ Reframe v2 total: 505.6s
+[stopped by hand at 21:03 with pkill: one clip answers the task]
+Subtitle burn command used by the tool (per clip):
+ffmpeg -y -i _out/source_clip_N.mp4 -vf ass=filename='_out/autosubs_....ass':fontsdir='<repo>/fonts' -c:a copy -c:v libx264 -preset medium -crf 18 -map_metadata -1 -map_chapters -1 -movflags +faststart _out/subtitled_..._source_clip_N.mp4

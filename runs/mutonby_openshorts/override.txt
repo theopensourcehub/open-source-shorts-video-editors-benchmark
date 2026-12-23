@@ -1,0 +1,6 @@
+# Version overrides used with: uv pip install -r requirements.txt --override override.txt
+# Reconstructed from the run notes (the pinned versions in requirements.txt are broken).
+mediapipe==0.10.21
+numpy==2.4.6
+opencv-python==4.11.0.86
+opencv-contrib-python==4.11.0.86

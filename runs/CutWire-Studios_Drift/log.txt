@@ -1,0 +1,10 @@
+# Trimmed log of drift --headless during generate_subtitles (2026-12-17).
+# Repeated "QStandardPaths: wrong permissions on runtime directory /tmp/run" warnings removed.
+[subtitles] decoded mono samples: 632001 seconds: 39.5001 sources: 1 language: "en"
+[whisper] window 0 tokens 129 cues so far 8 langToken 50259
+[whisper] window 29.5 tokens 15 cues so far 9 langToken 50259
+[whisper] window 32.98 tokens 20 cues so far 10 langToken 50259
+[whisper] window 39.22 tokens 9 cues so far 11 langToken 50259
+[subtitles] transcribe done. ok: true cancelled: false cues: 17 error: ""
+[subtitles] mapped cues: 17 range duration us: 39500000
+[subtitles] finalize: trackIndex 0 cues 17 start 0 dur 39500000

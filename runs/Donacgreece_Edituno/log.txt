@@ -1,0 +1,1 @@
+npm install --ignore-scripts: 56 packages 17s; npm run build OK; serve dist: GET / 200

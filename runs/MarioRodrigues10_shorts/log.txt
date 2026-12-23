@@ -1,0 +1,10 @@
+# Summary log (2026-12-17), translated and trimmed.
+20:38 start (clone + code review). pip into .venv, mediapipe models, fonts, web build with node (bun 1.1.29 fails: "Export named 'hash' not found in module 'crypto'").
+20:43 .venv ready (1.4 GB). playwright + firefox installed by hand (not in requirements.txt).
+.venv-vision: pip hangs (0% CPU for more than 20 min, two attempts) without installing mediapipe -> auto-reframe not tested.
+20:49 import source.mp4 through the API (/api/media/import), proxy 5 min. Transcription with Phonon-2 (default model) fails:
+  ValueError: [stack] All arrays must have the same shape   (fermion/_speech/_engine_phonon2/fast_decode.py:294, mlx 0.32.5, fermion-research 0.2.22)
+20:59 retry with whisper "small" (faster-whisper): first attempt fails because the server sets HF_HUB_OFFLINE=1 when it sees models in ~/.cache/huggingface (HF_HOME pointed at the repo folder); second attempt (default HF_HOME) OK: 21:03-21:07, 4 min.
+21:07 project with shortslib.Edit (342.0-386.8 s, fill, x=0.47) + CLEAN_CAPTIONS; export.py: 97 s. Wrong framing (it cropped the interviewer; the guest is on the left). Discarded.
+21:11 project 2: 342.0-378.8 s, x=-1.0. export.py: 67 s -> output 1080x1920, 36.8 s, burned-in subtitles.
+No paid calls; osh usage shows no line for this folder ($0.00). osh run was not used: no paid providers, everything local.

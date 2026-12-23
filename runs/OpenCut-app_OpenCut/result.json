@@ -1,0 +1,31 @@
+{
+  "tool_name": "OpenCut",
+  "repo": "OpenCut-app/OpenCut",
+  "commit": "e668010778568641babef2cc40be4703ae6916d6",
+  "version": "e668010",
+  "date": "2026-12-17",
+  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "result": "No editor in version tested",
+  "failure_cause": "repo error (being rewritten; no editor code)",
+  "quality_1_5": null,
+  "quality_notes": "The task was not run: the editor does not exist in this repo (the /editor route says 'Coming soon').",
+  "output": null,
+  "install_minutes": 1,
+  "run_minutes": 0,
+  "cost_usd": 0,
+  "cost_by_provider": {},
+  "paid_apis_used": [],
+  "covered_by_osh": true,
+  "accounts_needed": [],
+  "extra_requirements": [
+    "bun",
+    "proto and moon (asked for by the README; not installed, bun was used directly)",
+    "Rust 1.97 for the desktop app (cargo not installed)"
+  ],
+  "agent_usability": "Not suitable",
+  "agent_interface": "None today (an editor API, MCP server and headless mode are announced in the README but not built)",
+  "human_interventions": [],
+  "security_review": "Reviewed package.json (no postinstall, preinstall or prepare scripts), apps/api (Elysia with /health and /echo), moon.yml (a manual task that uploads logos to R2), .prototools and the desktop code (Rust, UI only). No base64, obfuscation, odd downloads or key reads. Dependencies pinned to 'latest' in apps/api (not installed). No findings.",
+  "license": "MIT",
+  "summary": "OpenCut is being rewritten from scratch: the main repo is today a scaffold with a landing page and an /editor route that says 'Coming soon', with no video editing. The working editor is in the archived opencut-app/opencut-classic repo, which exports in the browser (mediabunny) and has no CLI or API; the editor API, MCP server and headless mode announced in the new README do not exist yet."
+}

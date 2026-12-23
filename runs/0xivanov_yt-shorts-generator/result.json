@@ -1,0 +1,38 @@
+{
+  "tool_name": "yt-shorts-generator",
+  "repo": "0xivanov/yt-shorts-generator",
+  "commit": "f232b9596cceb18cf5473d8ad0c5aaff980a873f",
+  "version": "f232b95",
+  "date": "2026-12-17",
+  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "result": "Does another task",
+  "failure_cause": "provider not covered (YouTube Data API key required)",
+  "quality_1_5": null,
+  "quality_notes": "No output video.",
+  "output": null,
+  "install_minutes": 1,
+  "run_minutes": 0,
+  "cost_usd": 0,
+  "cost_by_provider": {},
+  "paid_apis_used": [],
+  "covered_by_osh": false,
+  "accounts_needed": [
+    "YouTube Data API v3 (your own key, free)",
+    "OpenAI (covered by OSH; never called)"
+  ],
+  "extra_requirements": [
+    "Go",
+    "Python 3",
+    "yt-dlp",
+    "ffmpeg (the repo commits its own x86_64 binaries, which were not run)"
+  ],
+  "agent_usability": "Needs help",
+  "agent_usability_note": "No GUI: it is a server with an HTTP API an agent can call, but it needs a YouTube key an agent cannot get alone, and it does not take the requested input.",
+  "agent_interface": "HTTP API (Go server; input is a YouTube channel)",
+  "human_interventions": [
+    "A YOUTUBE_API_KEY of your own; without it the server answers HTTP 500"
+  ],
+  "security_review": "Read all 855 lines of code (Go and Python): no obfuscation, no key or Keychain reads, no traffic outside OpenAI and YouTube. Warning: it commits x86_64 ffmpeg and ffprobe binaries, which were not run.",
+  "license": "No license (no LICENSE file; GitHub reports none)",
+  "summary": "A Go server that watches a YouTube channel, downloads its latest video, asks OpenAI for a segment of about 30 s and cuts it with subtitles and music. It does not accept a local video, so it did not do the task. It needs your own YouTube Data API key (without it the server answers 500), commits prebuilt ffmpeg binaries, and has not changed since July 2024."
+}

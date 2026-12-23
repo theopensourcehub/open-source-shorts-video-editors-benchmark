@@ -1,0 +1,14 @@
+# Trimmed log (2026-12-17). Account lines removed.
+== install (uv pip install -r requirements.txt, Python 3.11) ==
+ + pyyaml==6.0.5
+ + tokenizers==0.23.3
+ + tqdm==4.70.2
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+== go build ==
+go: downloading github.com/go-logr/stdr v1.2.2
+go: downloading golang.org/x/sys v0.21.0
+go: downloading golang.org/x/crypto v0.24.0
+== run (osh run -- ./ytserver, OPENAI_API_KEY and YOUTUBE_API_KEY empty) + curl /addChannel?username=test ==
+Starting server at port 8080
+HTTP 500: Error creating YouTube service: credentials: could not find default credentials

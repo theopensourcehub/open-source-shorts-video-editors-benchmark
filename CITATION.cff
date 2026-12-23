@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+type: dataset
+title: "Best Open Source Short-Form Video Editors: 10 GitHub Projects Tested"
+authors:
+  - name: "The Open Source Hub"
+    website: "https://theopensourcehub.com"
+date-released: 2026-12-17
+version: "2026-12-17"
+license: CC-BY-4.0
+url: "https://theopensourcehub.com/blog/best-open-source-shorts-video-editors"
+repository-code: "https://github.com/theopensourcehub/open-source-shorts-video-editors-benchmark"
+abstract: "10 open source shorts video editors installed and run on one task: turn a 9:40 CC BY interview into a 9:16 YouTube Short of 30 to 60 seconds with subtitles, driven by an AI agent (Claude Code). Results, quality scores, time, cost, agent interface, license and reproduction files for each tool."
+keywords:
+  - open source shorts video editor
+  - benchmark
+  - youtube shorts
+  - video editor
+  - ai agents
