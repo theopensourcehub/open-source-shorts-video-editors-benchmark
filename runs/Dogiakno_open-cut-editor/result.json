@@ -4,7 +4,7 @@
   "commit": "0e9e78da1b47943fcb0816c9f3509c486cb5a537",
   "version": "0e9e78d",
   "date": "2026-12-17",
-  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "machine": "Mac M1 Pro, macOS 14.6, models on CPU, no dedicated GPU",
   "result": "GUI only",
   "failure_cause": "GUI only",
   "quality_1_5": null,

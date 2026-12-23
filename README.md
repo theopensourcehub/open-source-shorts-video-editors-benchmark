@@ -1,6 +1,6 @@
 # Best Open Source Short-Form Video Editors — 10 GitHub Projects Tested
 
-We evaluated 10 GitHub projects that come up in searches for open source shorts and short-form video editors. The task: turn the same 10-minute video into a 30 to 60 second vertical 9:16 short with subtitles for YouTube Shorts, TikTok and Instagram Reels.
+We evaluated 10 GitHub projects that come up in searches for open source shorts and short-form video editors. An AI agent operated each one on the same task: 4 completed it, 1 partly and 5 could not. The task: turn the same 10-minute video into a 30 to 60 second vertical 9:16 short with subtitles for YouTube Shorts, TikTok and Instagram Reels.
 
 ## Key findings (December 2026)
 
@@ -47,7 +47,7 @@ Conducted by The Open Source Hub. None of the evaluated projects belongs to us.
 | [open-cut-editor](https://github.com/Dogiakno/open-cut-editor) | GUI only | n/a | 1 + 0 min | $0 | none | GUI only | MIT | 0e9e78d |
 | [Edituno](https://github.com/Donacgreece/Edituno) | GUI only | n/a | 1 + 0 min | $0 | none | GUI only | PolyForm Noncommercial (not open source) | v0.9.7 |
 
-"Yes" means the tool itself made a 9:16 video of 30 to 60 seconds with subtitles from the source video. API cost counts only paid API calls; machine time is in the minutes column (install + run on a Mac M1 Pro, every model on CPU). Versions are the release or commit tested on 2026-12-17. OpenShorts' install reused a Python 3.11 interpreter from an earlier run; about 10 of Shorts' 29 install minutes were importing and transcribing the video.
+"Yes" means the tool itself made a 9:16 video of 30 to 60 seconds with subtitles from the source video. API cost counts only paid API calls; machine time is in the minutes column (install + run on a Mac M1 Pro, no dedicated GPU). Versions are the release or commit tested on 2026-12-17. OpenShorts reused a Python 3.11 interpreter; about 10 of Shorts' 29 install minutes were transcription.
 
 ## Video Output Comparison — Same Input Video
 
@@ -75,7 +75,7 @@ Shotcut for the result. OpenShot's command line has a built-in YouTube Shorts pr
 The five that finished export 9:16 videos of 30 to 60 seconds, a format TikTok and Reels accept as well as YouTube Shorts.
 
 **How can I turn a long video into a short automatically?**
-With OpenShorts: it picks the moments, follows the speaker and burns in word-by-word subtitles. Its first 50-second clip took about 22 minutes on CPU and $0.01 of Gemini; clips can start and end mid-sentence.
+With OpenShorts: it picks the moments, follows the speaker and burns in word-by-word subtitles. Its first clip in the 30 to 60 second range (50 s) took about 22 minutes on CPU and $0.01 of Gemini; clips can start and end mid-sentence.
 
 **Which open source tool finds highlights automatically?**
 Only OpenShorts in this test. yt-shorts-generator also picks a segment, but only from a YouTube channel's latest upload, and it did not get that far here.
@@ -84,10 +84,10 @@ Only OpenShorts in this test. yt-shorts-generator also picks a segment, but only
 From a long video, OpenShorts. Text-to-video generators were not tested: short-video-maker, the only one in the list, could not start without a Pexels key.
 
 **Can I create shorts without paid APIs or a GPU?**
-Yes. Shotcut, Drift, Shorts and OpenShot finished with $0 in API costs and local Whisper transcription, and every run was on CPU (Mac M1 Pro).
+Yes. Shotcut, Drift, Shorts and OpenShot finished with $0 in API costs and local Whisper transcription on a Mac M1 Pro with no dedicated GPU.
 
 **Which video editors can AI agents operate?**
-Command line: Shotcut (`melt`), OpenShot (`--cli`) and OpenShorts (`main.py`). MCP server: Drift. Local API plus a Claude Code skill: Shorts. open-cut-editor and Edituno only have a graphical interface.
+Command line: Shotcut (`melt`), OpenShot (`--cli`), OpenShorts (`main.py`). MCP: Drift. Local API and a Claude Code skill: Shorts.
 
 **Which open source video editors generate captions automatically?**
 Shotcut (bundled `whisper-cli`), OpenShorts (faster-whisper), Drift (local Whisper) and Shorts. OpenShot's command line has no transcription.
@@ -99,15 +99,15 @@ Shotcut renders the segment you or an agent choose (4/5, $0). OpenShorts picks t
 
 ### Shotcut: best short of the test, $0, command line
 
-**Yes · 4/5 · $0 · 4 + 6 min · v26.11.15 · CLI (melt + whisper-cli).** The macOS release bundles `melt`, `whisper-cli` and `ffmpeg`; the agent transcribed, picked a segment, wrote an MLT XML project with a fixed crop and burned-in subtitles, and rendered it. Synced subtitles and a cut on full sentences; no face tracking, small subtitles, no high-level command. [Full test notes](docs/tools/shotcut.md)
+**Yes · 4/5 · $0 · 4 + 6 min · v26.11.15 · CLI (melt + whisper-cli).** The agent transcribed with the bundled `whisper-cli`, picked a segment, wrote an MLT XML project with a fixed crop and burned-in subtitles, and rendered it. Synced subtitles, a cut on full sentences; no face tracking, small subtitles. [Full test notes](docs/tools/shotcut.md)
 
 ### OpenShorts: picks the highlights itself, cuts mid-sentence
 
-**Yes · 3/5 · ~$0.01 · 1.5 + 22 min · 45f3010 · CLI (main.py).** faster-whisper, Gemini to pick moments, mediapipe face tracking and word-by-word subtitles. It picked 6 moments and renders them one by one; the run stopped at the first clip in range (50 s), which follows the speaker but starts and ends mid-sentence. [Full test notes](docs/tools/openshorts.md)
+**Yes · 3/5 · ~$0.01 · 1.5 + 22 min · 45f3010 · CLI (main.py).** faster-whisper, Gemini to pick moments, mediapipe face tracking and word-by-word subtitles. It picked 6 moments and was still rendering them in parallel when the run was stopped at the first clip in range (50 s), which follows the speaker but starts and ends mid-sentence. [Full test notes](docs/tools/openshorts.md)
 
 ### Drift: MCP server in a desktop editor, auto-reframe failed
 
-**Yes · 2/5 · $0 · 26 + 5 min · v0.9.4 · MCP (headless).** The agent did the whole edit through `drift --headless` MCP tools. `auto_reframe` framed the wall, so the crop was set by hand with `set_clip_crop`; subtitles were small and ended with a line nobody said. Ran from the Linux AppImage in Docker. [Full test notes](docs/tools/drift.md)
+**Yes · 2/5 · $0 · 26 + 5 min · v0.9.4 · MCP (headless).** The agent did the whole edit through `drift --headless` MCP tools. `auto_reframe` framed the wall, so the crop was set by hand with `set_clip_crop`; subtitles were small and ended with a line nobody said. [Full test notes](docs/tools/drift.md)
 
 ### Shorts (MarioRodrigues10): a short through its API and Claude Code skill, with framing flaws
 
@@ -123,7 +123,7 @@ Shotcut renders the segment you or an agent choose (4/5, $0). OpenShorts picks t
 
 ### yt-shorts-generator: clips a YouTube channel, not a local file
 
-**Does another task · $0 · f232b95 · HTTP API · no license.** Watches a YouTube channel and asks OpenAI for a 30-second segment of its newest upload; needs a YouTube Data API key. No changes since July 2024. [Full test notes](docs/tools/yt-shorts-generator.md)
+**Does another task · $0 · f232b95 · HTTP API · no license.** Watches a YouTube channel and asks OpenAI for a 30-second segment of its newest upload; no changes since July 2024. [Full test notes](docs/tools/yt-shorts-generator.md)
 
 ### OpenCut: no working editor in the version tested
 
@@ -139,14 +139,14 @@ Shotcut renders the segment you or an agent choose (4/5, $0). OpenShorts picks t
 
 ## API Costs, Hardware and Installation Requirements
 
-- **API costs:** only OpenShorts made paid calls: 3 Gemini calls of its moment picker, $0.00515 by its own report; OSH recorded 4 Gemini calls on the account that day, $0.01 rounded. The other nine cost $0.
-- **GPU:** none needed; OpenShorts was the slowest on CPU (8 minutes to transcribe, 5 to 8 to reframe each clip).
+- **API costs:** only OpenShorts made paid calls: 3 Gemini calls of its moment picker; OSH recorded 4 Gemini calls on the account that day, $0.01 rounded. The other nine cost $0.
+- **GPU:** no dedicated GPU needed (Shotcut's Whisper uses the Mac's integrated GPU when present); OpenShorts was the slowest on CPU (8 minutes to transcribe, 5 to 8 to reframe each clip).
 - **Docker:** Drift on macOS older than 26 (Linux AppImage in a linux/amd64 container).
 - **Keys and accounts:** OpenShorts needs `GEMINI_API_KEY`. short-video-maker needs a Pexels key; yt-shorts-generator a YouTube Data API key.
 
 ## Limitations
 
-- One input video (an English interview with two people), one run per tool, one date, one machine, CPU only.
+- One input video (an English interview with two people), one run per tool, one date, one machine with no dedicated GPU.
 - One agent (Claude Code). For Shotcut, OpenShot, Drift and Shorts the agent chose the segment from the transcript; a person might pick better.
 - GUI-only editors were not tried by hand. Quality was scored from frames and subtitles, not by viewers.
 - These projects change fast; results apply to the versions listed.
@@ -155,7 +155,7 @@ Shotcut renders the segment you or an agent choose (4/5, $0). OpenShorts picks t
 
 - **2026-12-17:** all ten tools tested.
 - **2026-12-18:** short-video-maker was archived on GitHub.
-- **2026-12-23:** before publication, a review lowered Drift and Shorts from 3/5 to 2/5, applying the rubric as fixed (2 = several visible flaws). The ranking of the winner did not change.
+- **2026-12-23:** reviews lowered Drift and Shorts from 3/5 to 2/5 (rubric: 2 = several visible flaws) and corrected two details: Shotcut's Whisper used the Mac's integrated GPU (Metal), and OpenShorts renders its clips in parallel.
 
 To suggest a tool or report a change, open an issue with the repository URL: new tools are tested with the same task and criteria, and `results/` is rebuilt with [scripts/build-results.py](scripts/build-results.py).
 

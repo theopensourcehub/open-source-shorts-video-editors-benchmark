@@ -31,7 +31,7 @@ It has both, but the CLI is short:
 
 - Output: 1080x1920, 36.8 s, burned-in subtitles (Inter font, 3 words per page, active word in yellow) and [captions.srt](captions.srt).
 - The agent chose the segment (342.0 to 378.8 s, from the transcript: an answer by the guest that ends on a full sentence) and the horizontal crop offset (`x=-1`). **The repo does not pick or crop on its own in this flow**: segment and framing were decided by the agent with the repo's tools (the Claude Code skill exists for this, but needs the agent's judgement).
-- Quality **3/5**: readable, synced subtitles; the first shot is well framed (the guest facing the camera, head and hands). But the camera changes shot mid-clip and, with a fixed crop, the guest is cut at the edge in later shots (frames at 18 s and 35 s). It starts with "Yeah, complete micro-managed..." (no context, not the start of an idea). It ends on a full sentence. Auto-reframe would likely have helped, but it could not be installed.
+- Quality **2/5** (lowered from 3/5 on 2026-12-23 before publication: several visible flaws): readable, synced subtitles; the first shot is well framed (the guest facing the camera, head and hands). But the camera changes shot mid-clip and, with a fixed crop, the guest is cut at the edge in later shots (frames at 18 s and 35 s). It starts with "Yeah, complete micro-managed..." (no context, not the start of an idea). It ends on a full sentence. Auto-reframe would likely have helped, but it could not be installed.
 - A first version cropped the wrong person (the interviewer, not the guest) because the agent misread the framing; it was discarded and does not count.
 
 ## Times

@@ -9,7 +9,7 @@
 | License | GPL-3.0 |
 | Agent interface | CLI: the `melt` and `whisper-cli` binaries bundled in the release; you write an MLT XML project |
 | Paid APIs | None |
-| Machine | Mac M1 Pro, macOS 14.6, every model on CPU |
+| Machine | Mac M1 Pro, macOS 14.6; Shotcut's bundled whisper-cli used the Mac's integrated GPU (Metal), no dedicated GPU |
 
 ## How was it installed?
 
@@ -17,7 +17,7 @@ The official dmg (211 MB, SHA-256 checked against `sha256sums.txt`) was mounted 
 
 ## How did the agent drive it?
 
-1. Transcribe with the bundled Whisper, using the same arguments as Shotcut's transcription job (46 seconds for the 9:40 video):
+1. Transcribe with the bundled Whisper, using the same arguments as Shotcut's transcription job (about 46 seconds of wall time for the 9:40 video; whisper-cli itself reported 26.7 s, see [log.txt](../../runs/mltframework_shotcut/log.txt)):
    `whisper-cli --output-srt --max-len 42 --split-on-word` with `ggml-base.en`.
 2. Pick a segment from the transcript: 2:25.0 to 3:04.5, a full answer by the interviewee.
 3. Write [short.mlt](../../runs/mltframework_shotcut/short.mlt): profile `vertical_hd_30` (1080x1920), a `crop` filter (607x1080 from x=110), `resize` and a `subtitle` filter with the SRT.

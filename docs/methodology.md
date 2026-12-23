@@ -76,7 +76,7 @@ The README table also lists the **agent interface** each tool offers: CLI, API, 
 
 ## Machine
 
-Mac M1 Pro, macOS 14.6, with every model running on CPU. Tools ran natively, under Rosetta (OpenShot's x86_64 release) or in a linux/amd64 Docker container (Drift).
+Mac M1 Pro, macOS 14.6, no dedicated GPU. Shotcut's bundled whisper-cli used the Mac's integrated GPU through Metal (its log shows `ggml_metal`); the other tools ran their models on CPU. Tools ran natively, under Rosetta (OpenShot's x86_64 release) or in a linux/amd64 Docker container (Drift).
 
 ## Security review
 
@@ -84,7 +84,7 @@ These are repos from strangers; some had 0 stars and were days old. Before insta
 
 ## How paid APIs were paid for
 
-Paid calls went through OSH (Open Source Hub, our gateway for paid AI APIs), so no tool saw a real provider key. Only one tool made paid calls: OpenShorts, 3 Gemini calls, $0.00515 by its own log and $0.01 rounded in OSH usage. See the disclosure in the [README](../README.md#disclosure).
+Paid calls went through OSH (Open Source Hub, our gateway for paid AI APIs), so no tool saw a real provider key. Only one tool made paid calls: OpenShorts, 3 Gemini calls per the run notes; OSH recorded 4 Gemini calls that day, $0.01 rounded in OSH usage. See the disclosure in the [README](../README.md#disclosure).
 
 ## What the agent was told
 

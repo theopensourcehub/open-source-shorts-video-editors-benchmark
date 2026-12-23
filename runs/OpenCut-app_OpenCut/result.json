@@ -4,7 +4,7 @@
   "commit": "e668010778568641babef2cc40be4703ae6916d6",
   "version": "e668010",
   "date": "2026-12-17",
-  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "machine": "Mac M1 Pro, macOS 14.6, models on CPU, no dedicated GPU",
   "result": "No editor in version tested",
   "failure_cause": "repo error (being rewritten; no editor code)",
   "quality_1_5": null,

@@ -4,7 +4,7 @@
   "commit": "42b6ab0231f2af93b0631da20dbcbac5f46bfd2b",
   "version": "42b6ab0",
   "date": "2026-12-17",
-  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "machine": "Mac M1 Pro, macOS 14.6, models on CPU, no dedicated GPU",
   "result": "Does another task",
   "failure_cause": "provider not covered (Pexels API key required; new keys paused)",
   "quality_1_5": null,

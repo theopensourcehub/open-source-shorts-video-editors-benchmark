@@ -10,7 +10,7 @@ version: "2026-12-17"
 license: CC-BY-4.0
 url: "https://theopensourcehub.com/blog/best-open-source-shorts-video-editors"
 repository-code: "https://github.com/theopensourcehub/open-source-shorts-video-editors-benchmark"
-abstract: "10 open source shorts video editors installed and run on one task: turn a 9:40 CC BY interview into a 9:16 YouTube Short of 30 to 60 seconds with subtitles, driven by an AI agent (Claude Code). Results, quality scores, time, cost, agent interface, license and reproduction files for each tool."
+abstract: "10 GitHub shorts video editor projects evaluated on one task by an AI agent (4 completed it, 1 partly, 5 could not): turn a 9:40 CC BY interview into a 9:16 YouTube Short of 30 to 60 seconds with subtitles, driven by an AI agent (Claude Code). Results, quality scores, time, cost, agent interface, license and reproduction files for each tool."
 keywords:
   - open source shorts video editor
   - benchmark

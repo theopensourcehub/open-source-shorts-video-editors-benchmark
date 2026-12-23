@@ -4,7 +4,7 @@
   "commit": "4c582cab0d9791c9c0d608c3012e870df5c55b25",
   "version": "4c582ca",
   "date": "2026-12-17",
-  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "machine": "Mac M1 Pro, macOS 14.6, models on CPU, no dedicated GPU",
   "result": "Yes",
   "failure_cause": null,
   "quality_1_5": 2,
@@ -36,5 +36,5 @@
   "human_interventions": [],
   "security_review": "Reviewed setup.sh, the shorts CLI, server.py and the skill scripts; no obfuscated code, no key reads. Downloads: mediapipe model files, open source fonts, PyPI and npm packages; no release binaries. setup.sh writes outside the repo folder (~/.local/bin, ~/Applications), so it was not run: its steps were repeated by hand inside the folder. Nothing suspicious.",
   "license": "MIT",
-  "summary": "A local short-video editor with automatic subtitles, edit by transcript and 1080x1920 export; everything runs on your machine with no paid APIs ($0). Its CLI only converts to vertical without subtitles: the task needs its local API and its Claude Code skill with Playwright, and the agent decides the segment and the crop. It produced a 37 s 9:16 short with subtitles, usable (3/5), after four install frictions: uv, bun, the default transcriber (Phonon-2 fails with recent mlx) and the vision environment that never installed."
+  "summary": "A local short-video editor with automatic subtitles, edit by transcript and 1080x1920 export; everything runs on your machine with no paid APIs ($0). Its CLI only converts to vertical without subtitles: the task needs its local API and its Claude Code skill with Playwright, and the agent decides the segment and the crop. It produced a 37 s 9:16 short with subtitles, rated 2/5 (the fixed crop cuts the guest after a camera change and the cut starts mid-idea)."
 }

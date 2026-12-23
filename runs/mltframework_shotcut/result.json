@@ -4,7 +4,7 @@
   "commit": "e47e1f57665ddcec0f2d1aad44fffe19b1317b9f",
   "version": "v26.11.15",
   "date": "2026-12-17",
-  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "machine": "Mac M1 Pro, macOS 14.6; Shotcut's bundled whisper-cli used the Mac's integrated GPU (Metal), no dedicated GPU",
   "result": "Yes",
   "failure_cause": null,
   "quality_1_5": 4,

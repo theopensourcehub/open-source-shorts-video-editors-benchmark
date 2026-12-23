@@ -4,7 +4,7 @@
   "commit": "f232b9596cceb18cf5473d8ad0c5aaff980a873f",
   "version": "f232b95",
   "date": "2026-12-17",
-  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "machine": "Mac M1 Pro, macOS 14.6, models on CPU, no dedicated GPU",
   "result": "Does another task",
   "failure_cause": "provider not covered (YouTube Data API key required)",
   "quality_1_5": null,

@@ -1,6 +1,6 @@
 # Can OpenShorts make a YouTube Short from a long video? Test results (2026-12-17)
 
-**Yes, and in this test it is the only tool that picked the moments and followed the speaker on its own.** From a 9:40 interview it picked 6 moments of 26 to 55 seconds and renders them one by one; the run was stopped once the first clip in the 30 to 60 second range was ready. That 49.97-second clip is well framed with large word-by-word subtitles, but it starts and ends mid-sentence. Quality **3/5**, about **$0.01** of Gemini, **1.5 + 22 minutes** on CPU to that clip.
+**Yes, and in this test it is the only tool that picked the moments and followed the speaker on its own.** From a 9:40 interview it picked 6 moments of 26 to 55 seconds and was still rendering them in parallel when the run was stopped once the first clip in the 30 to 60 second range was ready. That 49.97-second clip is well framed with large word-by-word subtitles, but it starts and ends mid-sentence. Quality **3/5**, about **$0.01** of Gemini, **1.5 + 22 minutes** on CPU to that clip.
 
 | | |
 |---|---|
@@ -8,8 +8,8 @@
 | Version tested | commit 45f3010 |
 | License | MIT |
 | Agent interface | CLI: `python main.py -i <video> -o <folder>` (documented only in `--help` and CLAUDE.md) |
-| Paid APIs | Gemini (`gemini-3.1-flash-lite`) picks the moments; 3 calls, $0.00515 by the tool's log, $0.01 rounded in OSH usage |
-| Machine | Mac M1 Pro, macOS 14.6, every model on CPU |
+| Paid APIs | Gemini (`gemini-3.1-flash-lite`) picks the moments; 3 calls per the run notes; OSH recorded 4 Gemini calls that day, $0.01 rounded |
+| Machine | Mac M1 Pro, macOS 14.6, models on CPU, no dedicated GPU |
 
 ## How was it installed?
 
@@ -30,7 +30,7 @@ The run was stopped once the 50-second clip was ready: one clip answers the task
 ## What failed or was missing?
 
 - **Cuts mid-sentence:** clips are contiguous windows (clip 4 ends at 465.34 s, clip 5 starts there), so ours starts with "...constantly trying to pull them in a direction..." and ends with "So the view kind of...".
-- **Slow on CPU:** about 22 minutes to the first clip for a 9:40 video.
+- **Slow on CPU:** about 22 minutes to the first clip in the 30 to 60 second range for a 9:40 video.
 - **Broken pins and Python version:** needs overrides and Python 3.11.
 - Without OSH it needs your own `GEMINI_API_KEY`; its `.env.example` also offers `LLM_BASE_URL` for an OpenAI-compatible server (not tested).
 

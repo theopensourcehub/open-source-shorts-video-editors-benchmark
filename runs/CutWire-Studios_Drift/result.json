@@ -4,7 +4,7 @@
   "commit": "ac313a88651f26a3c51bca28dd614ae13a198667",
   "version": "v0.9.4 (Linux x86_64 AppImage)",
   "date": "2026-12-17",
-  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU; Drift ran in an ubuntu:24.04 linux/amd64 Docker container",
+  "machine": "Mac M1 Pro, macOS 14.6, models on CPU, no dedicated GPU; Drift ran in an ubuntu:24.04 linux/amd64 Docker container",
   "result": "Yes",
   "failure_cause": null,
   "quality_1_5": 2,

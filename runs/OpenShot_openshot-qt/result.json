@@ -4,7 +4,7 @@
   "commit": "9c047ff78b0f269928a23d492f7808d7b92aaa2c",
   "version": "v4.3.0",
   "date": "2026-12-17",
-  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "machine": "Mac M1 Pro, macOS 14.6, models on CPU, no dedicated GPU",
   "result": "Partly",
   "failure_cause": null,
   "partial_reason": "The CLI has no transcription command. The subtitle text and timings came from the whisper-cli bundled with Shotcut; OpenShot placed, styled and burned them in.",

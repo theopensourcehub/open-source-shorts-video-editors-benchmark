@@ -35,7 +35,7 @@
     "agent_interface": "CLI (python main.py -i <video> -o <folder>; documented only in --help and CLAUDE.md)",
     "agent_usability": "Autonomous",
     "license": "MIT",
-    "summary": "OpenShorts turns a long video into several 9:16 clips with word-by-word subtitles, using Gemini to pick the moments and face tracking to reframe. From the 9:40 interview it chose 6 clips; the 50 s one we kept is well framed but starts and ends mid-sentence. On CPU it took about 22 minutes to the first clip and cost about $0.01 of Gemini. Its pinned mediapipe, numpy and opencv versions are broken and must be overridden; for an agent the way in is main.py on the command line, which is barely documented."
+    "summary": "OpenShorts turns a long video into several 9:16 clips with word-by-word subtitles, using Gemini to pick the moments and face tracking to reframe. From the 9:40 interview it picked 6 moments; the 50 s one we kept is well framed but starts and ends mid-sentence. On CPU it took about 22 minutes to the first clip and cost about $0.01 of Gemini. Its pinned mediapipe, numpy and opencv versions are broken and must be overridden; for an agent the way in is main.py on the command line, which is barely documented."
   },
   {
     "tool": "Drift",
@@ -73,7 +73,7 @@
     "agent_interface": "Local HTTP API + the repo's Claude Code skill (export through headless Firefox); the CLI only converts to vertical",
     "agent_usability": "Needs help",
     "license": "MIT",
-    "summary": "A local short-video editor with automatic subtitles, edit by transcript and 1080x1920 export; everything runs on your machine with no paid APIs ($0). Its CLI only converts to vertical without subtitles: the task needs its local API and its Claude Code skill with Playwright, and the agent decides the segment and the crop. It produced a 37 s 9:16 short with subtitles, usable (3/5), after four install frictions: uv, bun, the default transcriber (Phonon-2 fails with recent mlx) and the vision environment that never installed."
+    "summary": "A local short-video editor with automatic subtitles, edit by transcript and 1080x1920 export; everything runs on your machine with no paid APIs ($0). Its CLI only converts to vertical without subtitles: the task needs its local API and its Claude Code skill with Playwright, and the agent decides the segment and the crop. It produced a 37 s 9:16 short with subtitles, rated 2/5 (the fixed crop cuts the guest after a camera change and the cut starts mid-idea)."
   },
   {
     "tool": "OpenShot",

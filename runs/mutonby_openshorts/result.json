@@ -4,7 +4,7 @@
   "commit": "45f3010f5e9813b3157f87c3af59e57af3140180",
   "version": "45f3010",
   "date": "2026-12-17",
-  "machine": "Mac M1 Pro, macOS 14.6, every model on CPU",
+  "machine": "Mac M1 Pro, macOS 14.6, models on CPU, no dedicated GPU",
   "result": "Yes",
   "failure_cause": null,
   "quality_1_5": 3,
@@ -21,7 +21,7 @@
   "cost_by_provider": {
     "gemini": 0.01
   },
-  "cost_detail": "3 Gemini calls for the moment picker cost $0.00515 according to the tool's own log; OSH usage showed $0.01 (rounded) for the day.",
+  "cost_detail": "3 Gemini calls of the moment picker (per the run notes); OSH recorded 4 Gemini calls on the account that day, $0.01 rounded. No per-run breakdown: the osh run summary did not print because the run was stopped.",
   "paid_apis_used": [
     "Gemini (gemini-3.1-flash-lite, picks the moments)"
   ],
@@ -38,5 +38,5 @@
   "human_interventions": [],
   "security_review": "Searched all Python and shell code for obfuscation, base64, exec/eval, pickle, curl|sh, ~/.ssh and the Keychain. Only benign findings: a b64decode of a video frame in scene_detection.py and a NodeSource curl|bash in the Dockerfile (not used). No setup.py or postinstall. The repo has about 42,000 lines of Python and was not read in full. It ships a bin/ffmpeg that was not used.",
   "license": "MIT",
-  "summary": "OpenShorts turns a long video into several 9:16 clips with word-by-word subtitles, using Gemini to pick the moments and face tracking to reframe. From the 9:40 interview it chose 6 clips; the 50 s one we kept is well framed but starts and ends mid-sentence. On CPU it took about 22 minutes to the first clip and cost about $0.01 of Gemini. Its pinned mediapipe, numpy and opencv versions are broken and must be overridden; for an agent the way in is main.py on the command line, which is barely documented."
+  "summary": "OpenShorts turns a long video into several 9:16 clips with word-by-word subtitles, using Gemini to pick the moments and face tracking to reframe. From the 9:40 interview it picked 6 moments; the 50 s one we kept is well framed but starts and ends mid-sentence. On CPU it took about 22 minutes to the first clip and cost about $0.01 of Gemini. Its pinned mediapipe, numpy and opencv versions are broken and must be overridden; for an agent the way in is main.py on the command line, which is barely documented."
 }
