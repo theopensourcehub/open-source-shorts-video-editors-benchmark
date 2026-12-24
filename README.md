@@ -165,4 +165,4 @@ Data, text and frames: [CC BY 4.0](LICENSE). Scripts (`scripts/` and the `.py`/`
 
 Cite as: The Open Source Hub, "Best Open Source Short-Form Video Editors: 10 GitHub Projects Tested", 2026-12-17, https://github.com/theopensourcehub/open-source-shorts-video-editors-benchmark ([CITATION.cff](CITATION.cff)).
 
-Full analysis and other benchmarks: [theopensourcehub.com](https://theopensourcehub.com/blog/best-open-source-shorts-video-editors)
+Full analysis and other benchmarks: [theopensourcehub.com](https://theopensourcehub.com/benchmarks/best-open-source-shorts-video-editors)
